@@ -1,0 +1,1 @@
+"""SKYWARD backend application package."""

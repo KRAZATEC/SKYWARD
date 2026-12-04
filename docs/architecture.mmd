@@ -1,0 +1,14 @@
+flowchart LR
+    UI[React command center] -->|REST and WebSocket| API[FastAPI API]
+    API --> SIM[Deterministic simulation]
+    SIM --> OBS[Timestamped frame and telemetry observations]
+    OBS --> CTX[Entity context across frames]
+    CTX --> RULES[Explainable deterministic alert rules]
+    OBS --> DB[(SQLite / SQLAlchemy)]
+    RULES --> DB
+    DB --> IDX[Structured frame and alert queries]
+    IDX --> API
+    IDX -->|Validated evidence only| AI[Optional Groq analyst summary]
+    AI --> API
+    API --> UI
+
